@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$ and every matrix $L\\in\\mathbb{C}^{d\\times d}$, consider the purely dissipative Lindblad generator with a single Lindblad operator $L$, given by\n$$\n\\mathcal{D}_{L}(X)=LXL^\\dagger-\\tfrac12\\bigl(L^\\dagger LX+XL^\\dagger L\\bigr).\n$$\nThe matrix of $\\mathcal{D}_{L}+\\mathcal{D}_{L}^{*}$ in column vectorization is\n$$\nB(L)=\\overline{L}\\otimes L+\\overline{L^\\dagger}\\otimes L^\\dagger\n-I_d\\otimes (L^\\dagger L)-\\overline{L^\\dagger L}\\otimes I_d.\n$$\nDetermine the largest index $k_\\ast(d)\\in\\{0,\\ldots,d^2\\}$ for which\n$$\n\\|B(L)\\|_{(k_\\ast(d))}\\le 2d\\|L\\|_F^2\n\\qquad\\text{for every }L\\in\\mathbb{C}^{d\\times d}.\n$$\nGive an exact formula or an exact algorithm for $k_\\ast(d)$ with proof of the bound at the returned index and failure of the universal bound at every larger allowed index.",
+          "title": "Caro and Graswald’s optimal Ky Fan index for a Lindblad generator",
+          "value": "Determine how many leading singular values of the Hermitian part can be summed in the universal generator bound. The exact cutoff limits how far this step of the proof can strengthen the determinant criterion."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$ 和每个矩阵 $L\\in\\mathbb{C}^{d\\times d}$，考虑由单个 Lindblad 算子 $L$ 给出的纯耗散生成元\n$$\n\\mathcal{D}_{L}(X)=LXL^\\dagger-\\tfrac12\\bigl(L^\\dagger LX+XL^\\dagger L\\bigr)\n$$\n在按列向量化下，$\\mathcal{D}_{L}+\\mathcal{D}_{L}^{*}$ 的矩阵为\n$$\nB(L)=\\overline{L}\\otimes L+\\overline{L^\\dagger}\\otimes L^\\dagger\n-I_d\\otimes (L^\\dagger L)-\\overline{L^\\dagger L}\\otimes I_d\n$$\n求最大的指标 $k_\\ast(d)\\in\\{0,\\ldots,d^2\\}$，使得下列不等式对每个 $L\\in\\mathbb{C}^{d\\times d}$ 都成立。\n$$\n\\|B(L)\\|_{(k_\\ast(d))}\\le 2d\\|L\\|_F^2\n$$\n给出 $k_\\ast(d)$ 的精确公式或精确算法，并证明所得指标上不等式普遍成立，且在每个更大的合法指标上都存在反例。",
+          "title": "Caro 和 Graswald 关于 Lindblad 生成元的最优 Ky Fan 指标",
+          "value": "确定生成元厄米部分的普适估计最多能对多少个最大奇异值求和。这个精确界限决定了论文证明的这一步能在多大程度上加强行列式判据。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Matthias C. Caro",
+          "Benedikt R. Graswald"
+        ],
+        "locator": "Section Four, subsection Four dot Two dot Two, Remark Four dot Eighteen, first displayed inequality, page eighteen. 第四节第二小节之二，评注四点十八，第一条独立成行的不等式，第十八页。",
+        "path": "README.md",
+        "prior_credit": "Caro and Graswald posed the direct bound in Remark Four dot Eighteen. Their preceding lemma supplies a universal lower bound for the index, and the single jump example limits how far the index can increase. 原作者在评注四点十八提出直接估计的最优指标问题。前文的引理给出普适下界，单个跃迁算子的例子限制了指标的上界。",
+        "revision": "c558d06e565f85990b3667a95b1fd49368eccef0",
+        "sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695"
+      },
+      "state": "preparing",
+      "target_digest": "c310567a025a1118f2220e81db58c9e7cf68e094a32959d7bc08df490c1251c9"
+    }
+  }
 }
