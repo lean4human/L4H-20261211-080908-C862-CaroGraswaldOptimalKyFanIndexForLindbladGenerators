@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$ and every matrix $L\\in\\mathbb{C}^{d\\times d}$, consider the purely dissipative Lindblad generator with a single Lindblad operator $L$, given by",
+      "id": "dimension-and-jump",
+      "lean_fragment": "    k ≤ d * d ∧\n      ∀ jump : Fin d → Fin d → ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix of $\\mathcal{D}_{L}+\\mathcal{D}_{L}^{*}$ in column vectorization is\n$$\nB(L)=\\overline{L}\\otimes L+\\overline{L^\\dagger}\\otimes L^\\dagger\n-I_d\\otimes (L^\\dagger L)-\\overline{L^\\dagger L}\\otimes I_d.\n$$",
+      "id": "column-vectorized-adjoint-sum",
+      "lean_fragment": "        let identityEntry : Fin d → Fin d → ℂ :=\n          fun row column => if row = column then 1 else 0\n        let gram : Fin d → Fin d → ℂ :=\n          fun row column =>\n            Finset.univ.sum fun a : Fin d => star (jump a row) * jump a column\n        let frobeniusSquared : ℝ :=\n          Finset.univ.sum fun row : Fin d =>\n            Finset.univ.sum fun column : Fin d => Complex.normSq (jump row column)\n        let hermitianPart : (Fin d × Fin d) → (Fin d × Fin d) → ℂ :=\n          fun row column =>\n            star (jump row.1 column.1) * jump row.2 column.2\n              + jump column.1 row.1 * star (jump column.2 row.2)\n              - identityEntry row.1 column.1 * gram row.2 column.2\n              - star (gram row.1 column.1) * identityEntry row.2 column.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\n\\|A\\|_{(k)}=\\sum_{i=1}^{k}s_i^\\downarrow(A),\n\\qquad\n\\|L\\|_F^2=\\sum_{i,j=1}^{d}|L_{ij}|^2.\n$$",
+      "id": "frobenius-normalization",
+      "lean_fragment": "        let frobeniusSquared : ℝ :=\n          Finset.univ.sum fun row : Fin d =>\n            Finset.univ.sum fun column : Fin d => Complex.normSq (jump row column)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\n\\|A\\|_{(k)}=\\sum_{i=1}^{k}s_i^\\downarrow(A),\n\\qquad\n\\|L\\|_F^2=\\sum_{i,j=1}^{d}|L_{ij}|^2.\n$$\nThe singular values are ordered nonincreasingly and counted with multiplicity. The prefix of length zero has sum zero.",
+      "id": "ky-fan-variational-definition",
+      "lean_fragment": "        let orthonormal : (Fin k → (Fin d × Fin d) → ℂ) → Prop :=\n          fun frame =>\n            ∀ a b : Fin k,\n              (Finset.univ.sum fun row : Fin d × Fin d =>\n                star (frame a row) * frame b row) = (if a = b then 1 else 0)\n        ∀ u v : Fin k → (Fin d × Fin d) → ℂ,\n          orthonormal u → orthonormal v →\n            (Finset.univ.sum fun a : Fin k =>\n              Complex.re (Finset.univ.sum fun row : Fin d × Fin d =>\n                Finset.univ.sum fun column : Fin d × Fin d =>\n                  star (u a row) * hermitianPart row column * v a column))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the largest index $k_\\ast(d)\\in\\{0,\\ldots,d^2\\}$ for which\n$$\n\\|B(L)\\|_{(k_\\ast(d))}\\le 2d\\|L\\|_F^2\n\\qquad\\text{for every }L\\in\\mathbb{C}^{d\\times d}.\n$$",
+      "id": "universal-direct-bound",
+      "lean_fragment": "    k ≤ d * d ∧\n      ∀ jump : Fin d → Fin d → ℂ,\n        let identityEntry : Fin d → Fin d → ℂ :=\n          fun row column => if row = column then 1 else 0\n        let gram : Fin d → Fin d → ℂ :=\n          fun row column =>\n            Finset.univ.sum fun a : Fin d => star (jump a row) * jump a column\n        let frobeniusSquared : ℝ :=\n          Finset.univ.sum fun row : Fin d =>\n            Finset.univ.sum fun column : Fin d => Complex.normSq (jump row column)\n        let hermitianPart : (Fin d × Fin d) → (Fin d × Fin d) → ℂ :=\n          fun row column =>\n            star (jump row.1 column.1) * jump row.2 column.2\n              + jump column.1 row.1 * star (jump column.2 row.2)\n              - identityEntry row.1 column.1 * gram row.2 column.2\n              - star (gram row.1 column.1) * identityEntry row.2 column.2\n        let orthonormal : (Fin k → (Fin d × Fin d) → ℂ) → Prop :=\n          fun frame =>\n            ∀ a b : Fin k,\n              (Finset.univ.sum fun row : Fin d × Fin d =>\n                star (frame a row) * frame b row) = (if a = b then 1 else 0)\n        ∀ u v : Fin k → (Fin d × Fin d) → ℂ,\n          orthonormal u → orthonormal v →\n            (Finset.univ.sum fun a : Fin k =>\n              Complex.re (Finset.univ.sum fun row : Fin d × Fin d =>\n                Finset.univ.sum fun column : Fin d × Fin d =>\n                  star (u a row) * hermitianPart row column * v a column)) ≤\n              2 * (d : ℝ) * frobeniusSquared",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give an exact formula or an exact algorithm for $k_\\ast(d)$ with proof of the bound at the returned index and failure of the universal bound at every larger allowed index.",
+      "id": "computed-attainment-and-sharpness",
+      "lean_fragment": "  ∃ cutoff : ℕ → ℕ, Computable cutoff ∧\n    ∀ d : ℕ, 0 < d → IsGreatest {k : ℕ | admissible d k} (cutoff d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c558d06e565f85990b3667a95b1fd49368eccef0",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a uniform exact procedure which returns the largest valid prefix length from the positive matrix dimension. It requires the bound to hold for every jump matrix at that length and to fail for some jump matrix at every larger allowed length.",
+      "credit": "Matthias C. Caro and Benedikt R. Graswald posed the direct question in Remark Four dot Eighteen. Their preceding estimate gives a lower bound, and their single-entry example gives an obstruction. Their subsequent conjecture concerns separate arithmetic and geometric mean matrices.",
+      "motivation": "The authors ask how many leading singular values can be used in a universal estimate for the Hermitian sum of a single-operator Lindblad generator. The answer sets the limit of this step in their derivation of a determinant criterion for divisible quantum channels.",
+      "statement": "For every positive integer $d$ and every matrix $L\\in\\mathbb{C}^{d\\times d}$, consider the purely dissipative Lindblad generator with a single Lindblad operator $L$, given by\n$$\n\\mathcal{D}_{L}(X)=LXL^\\dagger-\\tfrac12\\bigl(L^\\dagger LX+XL^\\dagger L\\bigr).\n$$\nThe matrix of $\\mathcal{D}_{L}+\\mathcal{D}_{L}^{*}$ in column vectorization is\n$$\nB(L)=\\overline{L}\\otimes L+\\overline{L^\\dagger}\\otimes L^\\dagger\n-I_d\\otimes (L^\\dagger L)-\\overline{L^\\dagger L}\\otimes I_d.\n$$\nDetermine the largest index $k_\\ast(d)\\in\\{0,\\ldots,d^2\\}$ for which\n$$\n\\|B(L)\\|_{(k_\\ast(d))}\\le 2d\\|L\\|_F^2\n\\qquad\\text{for every }L\\in\\mathbb{C}^{d\\times d}.\n$$\nGive an exact formula or an exact algorithm for $k_\\ast(d)$ with proof of the bound at the returned index and failure of the universal bound at every larger allowed index.",
+      "title": "Caro and Graswald’s optimal Ky Fan index for a Lindblad generator"
+    },
+    "zh": {
+      "contribution": "目标要求一个统一的精确程序，从任意正整数维数返回最大的可行前缀长度。该长度处的界须对每个跃迁矩阵成立，每个更大的合法长度则须有跃迁矩阵使界失效。",
+      "credit": "Matthias C. Caro 与 Benedikt R. Graswald 在评注四点十八提出直接估计的最优指标问题。前文估计给出下界，单条目矩阵的例子给出上界障碍，随后提出的猜想考察分别求和的算术与几何平均矩阵。",
+      "motivation": "原作者问，单算子 Lindblad 生成元与其伴随之和的普适估计，最多可以纳入多少个最大的奇异值。这个指标决定了论文从生成元估计推导量子信道行列式判据时，这一步能推进到哪里。",
+      "statement": "对每个正整数 $d$ 和每个矩阵 $L\\in\\mathbb{C}^{d\\times d}$，考虑由单个 Lindblad 算子 $L$ 给出的纯耗散生成元\n$$\n\\mathcal{D}_{L}(X)=LXL^\\dagger-\\tfrac12\\bigl(L^\\dagger LX+XL^\\dagger L\\bigr)\n$$\n在按列向量化下，$\\mathcal{D}_{L}+\\mathcal{D}_{L}^{*}$ 的矩阵为\n$$\nB(L)=\\overline{L}\\otimes L+\\overline{L^\\dagger}\\otimes L^\\dagger\n-I_d\\otimes (L^\\dagger L)-\\overline{L^\\dagger L}\\otimes I_d\n$$\n求最大的指标 $k_\\ast(d)\\in\\{0,\\ldots,d^2\\}$，使得下列不等式对每个 $L\\in\\mathbb{C}^{d\\times d}$ 都成立。\n$$\n\\|B(L)\\|_{(k_\\ast(d))}\\le 2d\\|L\\|_F^2\n$$\n给出 $k_\\ast(d)$ 的精确公式或精确算法，并证明所得指标上不等式普遍成立，且在每个更大的合法指标上都存在反例。",
+      "title": "Caro 和 Graswald 关于 Lindblad 生成元的最优 Ky Fan 指标"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators",
+  "review_scope": {
+    "boundary_cases": "The zero index has an empty sum. The full dimension-squared index is included. The zero jump is covered, and in dimension one all four matrix terms cancel so the maximal index is one.",
+    "correspondence": {
+      "conclusion": "A single computable cutoff as a function of dimension must attain the universal inequality and bound every other admissible index from above. An index above the cutoff but within the allowed range therefore admits a violating jump matrix.",
+      "correspondence": "The Gram entries, conjugated first tensor factors and real parts of frame pairings implement the column-vectorized bound. Taking the maximum over the two independent frames gives the ordered singular-value sum with multiplicity.",
+      "definitions": "With the source column stacking convention, the Kronecker matrix is the sum of the dissipator and its Hilbert–Schmidt adjoint. The target uses its entries, the sum of squared moduli and the variational expression for the Ky Fan norm.",
+      "hypotheses": "The dimension is a positive integer and the jump is any square complex matrix of that dimension. Both variational frames have length equal to the index and are orthonormal for the standard complex inner product on the vectorized space.",
+      "reviewer": "site-review-Q4G_OpHCeqTc-nVo4mHT9GrDlD2jQBO3kIX6s8g_hdM",
+      "scope": "The review covers the direct generator endpoint in the first display of the remark. An exact algorithm is the frozen target’s answer format. The separate mean-matrix problem and the channel determinant factor count have their own source coordinates.",
+      "source_statement": "Remark Four dot Eighteen asks for the optimal index in its first displayed direct Ky Fan inequality. The second display is a sufficient estimate using two separate norms."
+    },
+    "dependencies": "The mathematical correspondence uses the column-vectorization identity and the Ky Fan variational principle. The submitted target imports Mathlib and states the inequality directly in finite sums, independently of the mean-matrix declaration.",
+    "domains": "Dimensions are positive naturals. The index ranges from zero through the square of the dimension. Jump matrices have complex entries, and the frame vectors are complex arrays indexed by pairs of matrix coordinates.",
+    "nonvacuity": "The standard coordinate vectors give frames for every allowed index, and singular vectors attain the variational maximum. The zero index is always admissible, while maximality requires excluding every larger allowed index.",
+    "preparer": "site-publication-c558d06e565f85990b3667a95b1fd49368eccef0",
+    "reviewer": "site-review-Q4G_OpHCeqTc-nVo4mHT9GrDlD2jQBO3kIX6s8g_hdM",
+    "source_sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695",
+    "target_digest": "c310567a025a1118f2220e81db58c9e7cf68e094a32959d7bc08df490c1251c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Matthias C. Caro",
+      "Benedikt R. Graswald"
+    ],
+    "locator": "Section Four, subsection Four dot Two dot Two, Remark Four dot Eighteen, first displayed inequality, page eighteen. 第四节第二小节之二，评注四点十八，第一条独立成行的不等式，第十八页。",
+    "path": "README.md",
+    "prior_credit": "Caro and Graswald posed the direct bound in Remark Four dot Eighteen. Their preceding lemma supplies a universal lower bound for the index, and the single jump example limits how far the index can increase. 原作者在评注四点十八提出直接估计的最优指标问题。前文的引理给出普适下界，单个跃迁算子的例子限制了指标的上界。",
+    "revision": "c558d06e565f85990b3667a95b1fd49368eccef0",
+    "sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695"
+  },
+  "source_digest": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695",
+  "sources": {
+    "README.md": {
+      "sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let admissible : ℕ → ℕ → Prop := fun d k =>\n    k ≤ d * d ∧\n      ∀ jump : Fin d → Fin d → ℂ,\n        let identityEntry : Fin d → Fin d → ℂ :=\n          fun row column => if row = column then 1 else 0\n        let gram : Fin d → Fin d → ℂ :=\n          fun row column =>\n            Finset.univ.sum fun a : Fin d => star (jump a row) * jump a column\n        let frobeniusSquared : ℝ :=\n          Finset.univ.sum fun row : Fin d =>\n            Finset.univ.sum fun column : Fin d => Complex.normSq (jump row column)\n        let hermitianPart : (Fin d × Fin d) → (Fin d × Fin d) → ℂ :=\n          fun row column =>\n            star (jump row.1 column.1) * jump row.2 column.2\n              + jump column.1 row.1 * star (jump column.2 row.2)\n              - identityEntry row.1 column.1 * gram row.2 column.2\n              - star (gram row.1 column.1) * identityEntry row.2 column.2\n        let orthonormal : (Fin k → (Fin d × Fin d) → ℂ) → Prop :=\n          fun frame =>\n            ∀ a b : Fin k,\n              (Finset.univ.sum fun row : Fin d × Fin d =>\n                star (frame a row) * frame b row) = (if a = b then 1 else 0)\n        ∀ u v : Fin k → (Fin d × Fin d) → ℂ,\n          orthonormal u → orthonormal v →\n            (Finset.univ.sum fun a : Fin k =>\n              Complex.re (Finset.univ.sum fun row : Fin d × Fin d =>\n                Finset.univ.sum fun column : Fin d × Fin d =>\n                  star (u a row) * hermitianPart row column * v a column)) ≤\n              2 * (d : ℝ) * frobeniusSquared\n  ∃ cutoff : ℕ → ℕ, Computable cutoff ∧\n    ∀ d : ℕ, 0 < d → IsGreatest {k : ℕ | admissible d k} (cutoff d)\n",
+    "state": "preparing",
+    "target_digest": "c310567a025a1118f2220e81db58c9e7cf68e094a32959d7bc08df490c1251c9"
+  },
+  "target_id": "proposition"
+}
