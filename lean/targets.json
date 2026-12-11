@@ -24,6 +24,30 @@
           "value": "确定生成元厄米部分的普适估计最多能对多少个最大奇异值求和。这个精确界限决定了论文证明的这一步能在多大程度上加强行列式判据。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero index has an empty sum. The full dimension-squared index is included. The zero jump is covered, and in dimension one all four matrix terms cancel so the maximal index is one.",
+        "correspondence": {
+          "conclusion": "A single computable cutoff as a function of dimension must attain the universal inequality and bound every other admissible index from above. An index above the cutoff but within the allowed range therefore admits a violating jump matrix.",
+          "correspondence": "The Gram entries, conjugated first tensor factors and real parts of frame pairings implement the column-vectorized bound. Taking the maximum over the two independent frames gives the ordered singular-value sum with multiplicity.",
+          "definitions": "With the source column stacking convention, the Kronecker matrix is the sum of the dissipator and its Hilbert–Schmidt adjoint. The target uses its entries, the sum of squared moduli and the variational expression for the Ky Fan norm.",
+          "hypotheses": "The dimension is a positive integer and the jump is any square complex matrix of that dimension. Both variational frames have length equal to the index and are orthonormal for the standard complex inner product on the vectorized space.",
+          "reviewer": "site-review-Q4G_OpHCeqTc-nVo4mHT9GrDlD2jQBO3kIX6s8g_hdM",
+          "scope": "The review covers the direct generator endpoint in the first display of the remark. An exact algorithm is the frozen target’s answer format. The separate mean-matrix problem and the channel determinant factor count have their own source coordinates.",
+          "source_statement": "Remark Four dot Eighteen asks for the optimal index in its first displayed direct Ky Fan inequality. The second display is a sufficient estimate using two separate norms."
+        },
+        "dependencies": "The mathematical correspondence uses the column-vectorization identity and the Ky Fan variational principle. The submitted target imports Mathlib and states the inequality directly in finite sums, independently of the mean-matrix declaration.",
+        "domains": "Dimensions are positive naturals. The index ranges from zero through the square of the dimension. Jump matrices have complex entries, and the frame vectors are complex arrays indexed by pairs of matrix coordinates.",
+        "evidence": {
+          "audit_sha256": "3dfab5080b107979b78ec99f96b37012b326e4fc0cbd46a8231f66fdaf0c2481",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e1571a104738ec5f7ff9f68383538de7c6216e9e10896d35528647cd4e96b5b"
+        },
+        "nonvacuity": "The standard coordinate vectors give frames for every allowed index, and singular vectors attain the variational maximum. The zero index is always admissible, while maximality requires excluding every larger allowed index.",
+        "preparer": "site-publication-c558d06e565f85990b3667a95b1fd49368eccef0",
+        "reviewer": "site-review-Q4G_OpHCeqTc-nVo4mHT9GrDlD2jQBO3kIX6s8g_hdM",
+        "source_sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695",
+        "target_digest": "c310567a025a1118f2220e81db58c9e7cf68e094a32959d7bc08df490c1251c9"
+      },
       "source": {
         "authors": [
           "Matthias C. Caro",
@@ -35,7 +59,7 @@
         "revision": "c558d06e565f85990b3667a95b1fd49368eccef0",
         "sha256": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c310567a025a1118f2220e81db58c9e7cf68e094a32959d7bc08df490c1251c9"
     }
   }
