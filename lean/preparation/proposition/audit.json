@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension zero is outside the question and dimension one is included. The jump domain also contains the zero matrix in every dimension.",
+      "clause": "dimension-and-jump",
+      "conclusion": "The single jump supplies all coefficients of the direct generator bound, with its dependence in Lean mediated by the local finite-sum definitions.",
+      "definitions": "A function on two finite coordinate types of size d is the full space of complex d by d jump matrices, with no symmetry restriction.",
+      "dependencies": "The source states the dissipator with one Lindblad operator in Lemma Four dot Fourteen. Lean expands the adjoint sum in the next definitions.",
+      "hypotheses": "The dimension test is the final positivity implication in the target. The source admits all jumps and allows normalization as a proof reduction.",
+      "nonvacuity": "Positive dimensions yield actual complex matrix spaces and all matrices in those spaces are covered, including nonnormal single-entry examples.",
+      "quantifiers": "A single cutoff function must work for every positive dimension, and at each tested index the inequality ranges over every square complex jump matrix.",
+      "scope_and_credit": "Caro and Graswald’s single-jump question is located in Remark Four dot Eighteen, with the operator domain stated in the preceding development.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The scalar terms cancel in dimension one. For a zero jump, both the Gram entries and the two jump products vanish for any dimension.",
+      "clause": "column-vectorized-adjoint-sum",
+      "conclusion": "The two jump terms have positive signs, and the identity and Gram terms have negative signs. Adding the adjoint doubles the dissipative half coefficients.",
+      "definitions": "Summing the conjugated entry times the original entry defines the Gram matrix. Pair indices put the column-stack factor first, so the first factor of each conjugated term has entrywise star.",
+      "dependencies": "The paper derives the column-stacking identity in the proof of Lemma Four dot Seven. The three overbars are visible as rules in the PDF first display.",
+      "hypotheses": "The adjoint is taken in the Hilbert–Schmidt inner product, and the tensor factors are read in the source’s column-stacking convention.",
+      "nonvacuity": "The formula defines an actual operator matrix from any jump, without assuming that the jump itself is Hermitian or normal.",
+      "quantifiers": "The four-term formula applies to every jump and every pair of row and column coordinates of the induced operator on the matrix space.",
+      "scope_and_credit": "The four-term matrix is the one in the first display of Remark Four dot Eighteen and carries the generator calculation credited to Caro and Graswald.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Frobenius sum vanishes for the zero jump, where the operator also vanishes. For a scalar jump the sum is its squared modulus.",
+      "clause": "frobenius-normalization",
+      "conclusion": "The normalization term enters the bound multiplied by twice the dimension, keeping both sides quadratic in the jump matrix.",
+      "definitions": "Complex norm squared is the squared modulus of each jump entry. The two nested sums are the squared Frobenius norm, with no square root.",
+      "dependencies": "The target uses the Mathlib operation for complex squared modulus and finite summation, both independent of the later mean-matrix problem.",
+      "hypotheses": "The norm is well defined for every complex jump, and using a unit Frobenius norm in the paper is an optional homogeneity argument for nonzero jumps.",
+      "nonvacuity": "Nonzero jumps have positive squared Frobenius norm. Keeping the zero jump in the quantified domain gives a well-defined zero versus zero bound.",
+      "quantifiers": "Both finite sums extend over every row and every column of the same jump matrix appearing in the generator expression.",
+      "scope_and_credit": "The paper uses the squared Frobenius norm on the right in the first display of Remark Four dot Eighteen before its normalization discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the frame condition and sum are empty. At full length the complete singular-vector bases account for every singular value.",
+      "clause": "ky-fan-variational-definition",
+      "conclusion": "The universal bound over the paired families is equivalent to an upper bound on the Ky Fan sum, since paired singular vectors attain the variational maximum.",
+      "definitions": "The maximum real part of the sum of inner products over paired orthonormal frames is the prefix sum of singular values in nonincreasing order with multiplicity.",
+      "dependencies": "The correspondence uses singular-value decomposition and the Ky Fan variational identity. Lean states the finite real-part sum with orthonormality hypotheses.",
+      "hypotheses": "Each frame satisfies its own Gram identity. For each allowed length the ambient coordinate space admits such frames, including the empty frame.",
+      "nonvacuity": "The two frames may be chosen separately, including phases, so negative eigenvalues of the adjoint sum contribute through their magnitudes as singular values.",
+      "quantifiers": "The frame test ranges over both independent ordered orthonormal families of the requested length in the complex space of matrix entries.",
+      "scope_and_credit": "The paper defines the Ky Fan sum in the proof of Lemma Four dot Fourteen and then uses it for the first inequality of its next optimal-index remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix satisfies the inequality and the full prefix is an allowed candidate. No division by a quantity that can vanish occurs.",
+      "clause": "universal-direct-bound",
+      "conclusion": "The inequality is non-strict in the universal bound, with the generator expression on the left and a real comparison to the normalization on the right.",
+      "definitions": "The frame sum is the variational form of the Ky Fan prefix. The right side is twice the matrix dimension times the jump’s squared Frobenius norm.",
+      "dependencies": "The entry specification, orthonormal-frame variational identity and finite Frobenius sum suffice to identify the source inequality without a channel product theorem.",
+      "hypotheses": "Natural indices encode the nonnegative lower limit, the explicit bound caps them at the square of the dimension, and the outer dimension is positive.",
+      "nonvacuity": "Any allowed index has orthonormal frames. Testing all such pairs therefore gives the intended finite-dimensional spectral bound for actual jump matrices.",
+      "quantifiers": "At an admissible index, every complex jump and every orthonormal pair of indexed frames must satisfy the displayed real-valued inequality.",
+      "scope_and_credit": "This is Caro and Graswald’s direct estimate in the first display. The subsequent triangle-inequality estimate supplies sufficient indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the cutoff equals the largest allowed index, there is no larger allowed index to exclude. The dimension-one cutoff has this form.",
+      "clause": "computed-attainment-and-sharpness",
+      "conclusion": "Membership gives the universal bound at the returned index. A strictly larger allowed index has a violating jump by negating the universal bound in classical mathematics.",
+      "definitions": "IsGreatest asserts that the output belongs to the admissible set and is an upper bound of that set. Computable imposes a uniform effective answer format.",
+      "dependencies": "Maximality uses the natural order. Turning a failed universal bound at an allowed index into a counterexample uses classical logic and the attained variational maximum.",
+      "hypotheses": "The only external input is the positive dimension. A larger index is relevant for sharpness when it lies in the range capped by the square of the dimension.",
+      "nonvacuity": "Finiteness and the admissibility of zero alone give a greatest index in each dimension. The target also requires a computable function returning that exact index uniformly.",
+      "quantifiers": "There is one computable natural-valued function for all positive dimensions. For each dimension its output is compared with every admissible index.",
+      "scope_and_credit": "The demand for optimality comes from Remark Four dot Eighteen. The frozen English statement makes the exact formula or algorithm answer format explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e1571a104738ec5f7ff9f68383538de7c6216e9e10896d35528647cd4e96b5b",
+  "repository": "lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators",
+  "reviewer_operation": "site-review-Q4G_OpHCeqTc-nVo4mHT9GrDlD2jQBO3kIX6s8g_hdM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first display of Remark Four dot Eighteen is the complete direct optimal-index question. The frozen statement retains the single jump, positive dimension, squared Frobenius scaling, full allowed prefix range and maximality. Its adjoint sum uses the column vectorization defined in the source. The quantified frame form equals the Ky Fan sum defined earlier in the paper. A greatest member meets the bound and every larger allowed index fails it. The frozen computability condition specifies an exact all-dimension answer. The later triangle inequality and Conjecture Four dot Nineteen refer to a different admissibility test.",
+  "source_digest": "af3fc9878b1a9016bfcc2ba6a24a68df553abb7cec4c3f1bdde0b18863195695",
+  "target_id": "proposition"
+}
