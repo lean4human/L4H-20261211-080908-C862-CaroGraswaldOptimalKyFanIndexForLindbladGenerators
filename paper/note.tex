@@ -1,0 +1,111 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The optimal Ky Fan cutoff for a Lindblad jump},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum dynamics, CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\title{The optimal Ky Fan cutoff for a Lindblad jump}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% State the question, principal result, exact scope and proof idea.
+% Mention formal verification here only when it is part of the contribution.
+Remark 4.18 of Caro and Graswald asks how many leading singular values of the Hermitian part of a single Lindblad dissipator obey a trace bound. We prove the optimal cutoff is \(2d-2\) in every matrix dimension \(d\ge2\), with cutoff one in dimension one. A second-moment estimate controls the absolute spectrum, and an explicit matrix-unit jump and two orthonormal frames show that every larger feasible cutoff fails. Lean verifies the cutoff for the frozen matrix and the two independently chosen frames.
+\end{abstract}
+
+\section{Introduction}
+Caro and Graswald \cite[Remark~4.18]{cg} ask for the sharp Ky Fan index of the Hermitian part of a Lindblad dissipator. The public discussion established a lower bound \(2d-3\) for \(d\ge3\) and an upper bound \(2d-2\) \cite{discussion}. The related mean comparison in their Conjecture~4.19 involves independently ordered arithmetic and geometric means. He determined its four-dimensional index \(h(4)=4\) and supplied equality cases \cite[Theorem~1]{he}.
+
+We use \(\langle X,Y\rangle=\operatorname{Tr}(X^*Y)\) on \(M_d(\mathbb C)\). Write \(\|X\|_F^2=\langle X,X\rangle\) and define the Hermitian operator
+\[
+A_L(X)=(L^*L)X+X(L^*L)-LXL^*-L^*XL .
+\]
+The Hermitian matrix \(B_L\) in the frozen question \cite{frozen} has entries indexed by \(ij,rs\). In the matrix-unit basis it equals \(-A_{\overline{L}}\). Indeed the two multiplication terms of \(-A_{\overline{L}}\) have entries \(\overline{L}_{ir}L_{js}\) and \(L_{ri}\overline{L}_{sj}\). Its left and right Gram terms have entries \(-\overline{(L^*L)_{ir}}\delta_{js}\) and \(-\delta_{ir}(L^*L)_{js}\). This identifies the sign, conjugation and scale in the frozen convention.
+
+\section{Main result}
+% State the theorem early and give its complete proof. Add lemmas, examples,
+% further sections and appendices where the mathematical argument needs them.
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge1\). For \(1\le k\le d^2\), consider the inequality
+\[
+\operatorname{Re}\sum_{a=1}^k\langle U_a,B_L V_a\rangle\le 2d\|L\|_F^2
+\]
+for every \(L\in M_d(\mathbb C)\) and every pair \((U_a)_{a=1}^k,(V_a)_{a=1}^k\) of orthonormal frames. Its largest feasible index is one when \(d=1\) and \(2d-2\) when \(d\ge2\). The resulting function of the dimension is computable.
+\end{theorem}
+
+\begin{proof}
+Replacing \(\overline L\) by its traceless part \(M\) leaves \(A_{\overline L}\) invariant. This follows by expanding the four terms in \(A\). Orthogonal subtraction of the scalar part gives \(N=\|M\|_F^2\le\|L\|_F^2\). When \(M=0\), the left side vanishes. In dimension one this handles every input and length one is feasible.
+
+Let \(d\ge2\), \(h=2d\), \(n=h-2\). Let \((f_i)_{i=1}^{d^2}\) be the real spectrum of \(A_M\), \(\ell=\max_i|f_i|\), and \(F=\sum_i f_i^2\). The single-jump moment argument in the companion determinant proof \cite{companion} gives
+\begin{equation}\label{eq:moment}
+nF\le(hN)^2\qquad\text{or}\qquad (n-1)(F-\ell^2)\le(hN-\ell)^2.
+\end{equation}
+For this application we use their compression estimate with \(\ell\) as the upper bound on the spectrum. In high dimension the bound on the two-dimensional compression suffices for the second budget, and in dimension three the two phase cases yield a bound on the largest eigenvalue that \(\ell\) also satisfies. Dimension two gives the first budget directly. The trace identity \(F=h\operatorname{Tr}[(M^*M)^2]+4N^2+2|\operatorname{Tr}(M^2)|^2\) implies \(\ell^2\le F\le(h+6)N^2\le h^2N^2\).
+
+Consider weights \(0\le w_i\le1\) with \(\sum_i w_i=n\) and set \(Y=\sum_i w_i|f_i|\). In the first case of \eqref{eq:moment}, weighted Cauchy--Schwarz gives \(Y^2\le n\sum_i w_i f_i^2\le nF\). For the second case, observe for \(0\le x\le\ell\) that
+\begin{align*}
+(\ell-x)^2
+&\le \sum_i w_i(|f_i|-x)^2+\sum_i(1-w_i)f_i^2\\
+&=F-2xY+nx^2.
+\end{align*}
+The index attaining \(\ell\) supplies a convex combination of \((\ell-x)^2\) and \(\ell^2\), and all other terms are nonnegative. If \(Y\le\ell\), we have \(Y\le hN\). Otherwise \(x=(Y-\ell)/(n-1)\) lies in the required interval because \(Y\le n\ell\). Substitution gives \((Y-\ell)^2\le(n-1)(F-\ell^2)\), so again \(Y\le hN\).
+
+For length \(n\), express both frames in the eigenbasis of \(A_M\). Take \(w_i\) to be the average of the two squared row norms at index \(i\). Each squared row norm lies in \([0,1]\) because the columns are orthonormal, and the weights sum to \(n\). For each pair of coordinates use \(\operatorname{Re}(\overline u(-f_i)v)\le |f_i|(|u|^2+|v|^2)/2\). Summing proves the inequality at length \(n\).
+
+For sharpness take \(L=E_{ab}\), \(a\ne b\). On \((E_{aa},E_{bb})\) the frozen matrix has block \(\left(\begin{smallmatrix}0&1\\1&-2\end{smallmatrix}\right)\). On the \(2d-2\) matrix units with exactly one index equal to \(b\) it has eigenvalue \(-1\). Start with right vector \(E_{bb}\) and left vector \((3E_{aa}-4E_{bb})/5\), giving \(11/5\). For each of the \(2d-2\) eigenvectors just described take the same vector on the right and its negative on the left. Each gives one, so length \(2d-1\) yields \(2d+1/5\). Add \(E_{aa}\) on the right and \((4E_{aa}+3E_{bb})/5\) on the left for another \(3/5\), and add any remaining matrix units with opposite signs on the two sides for zero. Both frames stay orthonormal. Every feasible larger length therefore violates the bound \(2d\|L\|_F^2=2d\). The piecewise formula uses natural number equality, multiplication and subtraction, giving the required computable cutoff.
+\end{proof}
+
+\section{Verification and contributions}
+
+Haobo Ma used Lean4Human to run Codex GPT-6 and the Heca paper-verification agent (Codex gpt-6.3-astra) on the problem. Codex developed the bridge from the frozen frame conditions to the spectrum, assembled the Lean proof, and drafted this note with lean4human-auto and lean4human-pr-paper 2.18.9. The paper-verification agent developed the weighted absolute-spectrum estimate and rational frame witness and independently replayed the full Lean candidate. The Omega Institute, a project of ChronoAI Pte. Ltd., contributed the agent workflow used to develop and check those two steps. The companion result supplied the single-jump moment estimates.
+
+The fixed Lean 4.35.0 build verified \texttt{wishpool\_solution : wishpool\_target\_prop} and its three standard axioms \cite{lean}. Mathesis verified the exact frozen proposition, and Lean4Human recorded the first accepted solution for proof PR 3 \cite{receipt}. The authors are responsible for this note and corrections, which can be raised at the topic repository or with the corresponding author (GitHub \texttt{ElonSG}).
+
+\begin{thebibliography}{9}
+% Give checked bibliographic details. Use an actual DOI/arXiv identifier when
+% available, or an ISBN/stable URL with an entry number or version as needed.
+% OEIS entries, MathOverflow questions and problem collections may use URLs.
+\bibitem{cg} M. C. Caro and B. Graswald, \emph{Necessary criteria for Markovian divisibility of linear maps}, J. Math. Phys. 62, 042203 (2021). \href{https://arxiv.org/pdf/2009.06666v3#page=18}{arXiv:2009.06666v3, Remark 4.18}.
+\bibitem{discussion} Lean4Human, \emph{What is the optimal Ky Fan index for Lindblad generators?}, \href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/issues/2#issuecomment-8095955865}{issue 2 and the earlier lower bound}.
+\bibitem{he} Z. He, \emph{The sharp four-dimensional arithmetic--geometric cutoff}, \href{https://worldresearchstate.com/research/papers/WRS-P000498/v/1/paper.pdf}{WRS-P000498-v1} (2026).
+\bibitem{companion} H. Ma and The Omega Institute, \emph{The sharp determinant factor count for divisible quantum channels}, companion proof. \href{https://github.com/ElonSG/L4H-20261211-074719-CB5D-OptimalDeterminantFactorCountForDivisibleQuantumChannels/tree/310d7300fc34bbcc7314f37c635e00e40e7e787a/lean/proofs/proposition}{Fixed proof sources}.
+\bibitem{frozen} Lean4Human, \href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/blob/815c85b0044eb8d5fa1c006a54c0e9ff12059e92/lean/targets/proposition/Target.lean}{Frozen C862 target}.
+\bibitem{lean} \href{https://github.com/ElonSG/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/tree/a3b6913b93cfb345aaaeecea5029e8569cf3c41f/lean/proofs/proposition}{C862 Lean proof, fixed revision}.
+\bibitem{receipt} Lean4Human, \href{https://lean4human.org/problems/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators}{C862 first-solution record} and \href{https://github.com/lean4human/L4H-20261211-080908-C862-CaroGraswaldOptimalKyFanIndexForLindbladGenerators/commit/e8329e28796f5d5cd2773c37a2e3f5f431e3a5ec}{protected proof merge}.
+\end{thebibliography}
+% Alternatively replace the thebibliography environment above with BibTeX:
+% \bibliographystyle{amsplain}
+% \bibliography{references}
+
+\smallskip
+% Our short notes use CC BY 4.0. For other manuscripts, use the authors'
+% actual approved licence and update the PDF metadata above accordingly.
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and The Omega Institute.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"The optimal Ky Fan cutoff for a Lindblad jump","abstract":"Remark 4.18 of Caro and Graswald asks how many leading singular values of the Hermitian part of a single Lindblad dissipator obey a trace bound. We prove the optimal cutoff is 2d-2 in every matrix dimension d at least 2, with cutoff one in dimension one. A second-moment estimate controls the absolute spectrum, and an explicit matrix-unit jump and two orthonormal frames show that every larger feasible cutoff fails. Lean verifies the cutoff for the frozen matrix and the two independently chosen frames.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Lean4Human with Codex GPT-6 and the Heca paper-verification agent to develop, formalize and check the optimal Ky Fan cutoff."}],"project_contribution":"The Omega Institute contributed the agent workflow that developed the weighted absolute-spectrum estimate and rational frame witness and independently replayed the complete Lean candidate.","ai_use":"Codex GPT-6 developed the bridge from the frozen frame conditions to the spectrum, assembled the Lean proof, and drafted the note with lean4human-auto and lean4human-pr-paper 2.18.9. The Heca paper-verification agent running Codex gpt-6.3-astra developed the weighted estimate and witness and rebuilt the initial complete revision."}
